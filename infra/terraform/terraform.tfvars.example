@@ -1,0 +1,3 @@
+snowflake_account  = "abcd1234.us-east-1"
+snowflake_user     = "your_user"
+snowflake_password = "your_password"
