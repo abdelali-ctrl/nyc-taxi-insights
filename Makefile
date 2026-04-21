@@ -20,10 +20,10 @@ tf-apply:
 	cd infra/terraform && terraform apply
 
 ingest-zones:
-	ingest zones
+	python -m ingestion.cli zones
 
 ingest-trips:
-	ingest trips --year $(YEAR) --month $(MONTH)
+	python -m ingestion.cli trips --year $(YEAR) --month $(MONTH)
 
 ingest-weather:
 	ingest weather --start $(START) --end $(END)

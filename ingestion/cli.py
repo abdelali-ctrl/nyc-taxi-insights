@@ -31,7 +31,7 @@ def trips(
 def weather(
     start: str = typer.Option(..., help="YYYY-MM-DD"),
     end: str = typer.Option(..., help="YYYY-MM-DD"),
-    force: bool = False,
+    force: bool = typer.Option(False, help="Reload even if already loaded"),
 ):
     """Load NYC daily weather between start and end (inclusive)."""
     cfg = Config.from_env()
@@ -39,7 +39,7 @@ def weather(
 
 
 @app.command()
-def zones(force: bool = False):
+def zones(force: bool = typer.Option(False)):
     """Load the static taxi zones lookup."""
     cfg = Config.from_env()
     load_zones(cfg, force=force)
@@ -49,7 +49,7 @@ def zones(force: bool = False):
 def month(
     year: int = typer.Option(...),
     month: int = typer.Option(..., min=1, max=12),
-    force: bool = False,
+    force: bool = typer.Option(False),
 ):
     """Convenience: load trips + weather for a full calendar month."""
     cfg = Config.from_env()
